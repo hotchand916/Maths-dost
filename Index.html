@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Dost - AI Maths Tutor</title>
+<style>
+:root{--bg-start:#fde8d7;--bg-end:#ead8ff;--card-bg:#ffffff;--ink:#2e1d47;--muted:#5d4b78;--primary:#7b4dff;--accent:#ff5da2;--warn-bg:#fff0f4;--warn-ink:#b4235a;--ok-bg:#ecfdf5;--ok-ink:#047857;--border:#dfd0ff}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg-start),var(--bg-end));color:var(--ink);padding:20px 14px 40px}
+.app{max-width:920px;margin:0 auto;background:var(--card-bg);border-radius:26px;overflow:hidden;box-shadow:0 18px 45px rgba(46,29,71,.14)}
+header{background:linear-gradient(125deg,#6b7cff 0%,#b55cff 55%,#ff63a5 100%);color:#fff;text-align:center;padding:30px 20px}
+.badges{font-size:32px;letter-spacing:6px;margin-bottom:8px}
+header h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem)}
+header p{margin:8px 0 0;opacity:.95;font-size:.98rem}
+.content{padding:24px;display:grid;gap:22px}
+.section{border:1px solid var(--border);border-radius:20px;padding:20px;background:#fcfaff}
+.section h2{margin:0 0 12px;font-size:1.2rem;color:var(--primary)}
+.solver-row{display:flex;gap:10px;align-items:stretch}
+input[type="text"],input[type="number"]{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:14px;font-size:1.05rem;color:var(--ink);background:#fff;outline:none}
+input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(123,77,255,.14)}
+button{border:none;border-radius:14px;padding:12px 18px;font-size:.96rem;font-weight:700;cursor:pointer}
+button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.btn-solve{background:#ffd447;color:#2e1d47;white-space:nowrap}.btn-solve:hover{background:#ffc921}
+.btn-secondary{background:#efe7ff;color:var(--primary)}.btn-secondary.active{background:var(--primary);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:#f2ecff;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600}
+.chip:hover{background:var(--primary);color:#fff}
+.alert{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink);font-weight:600;display:none}
+.answer-banner{margin-top:14px;padding:14px 18px;border-radius:14px;background:linear-gradient(120deg,#f3ebff,#ffe9f4);font-weight:700;font-size:1.1rem;display:none}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.step-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.step-card h3{margin:0 0 8px;font-size:.98rem}.step-card p{margin:0;white-space:pre-line;line-height:1.75;color:var(--muted);font-size:.96rem}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.learn-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.panel h3{margin:0;color:var(--primary);font-size:1.05rem}
+.table-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.table-nav-btn{padding:7px 12px;font-size:.88rem;border-radius:10px;background:#efe7ff;color:var(--primary)}
+.table-nav-btn:hover{background:var(--primary);color:#fff}
+.table-badge{background:#ffd447;color:#2e1d47;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+.table-jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.table-num-btn{padding:5px 10px;font-size:.85rem;border-radius:8px;background:#f3ebff;color:var(--ink)}
+.table-num-btn.active{background:var(--primary);color:#fff}
+.btn-refresh{padding:7px 12px;font-size:.85rem;border-radius:10px;background:#efe7ff;color:var(--primary)}
+.lesson-text{white-space:pre-line;line-height:1.75;color:var(--ink);font-size:.95rem}
+.practice-item{border:1px solid #ece3ff;background:#faf7ff;border-radius:12px;padding:10px 12px;margin
