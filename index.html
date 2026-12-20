@@ -1,163 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Dost - AI Maths Tutor</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#fdf2ff;padding:10px}
-.header{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:white;text-align:center;padding:20px;border-radius:20px}
-.header h1{margin:5px 0;font-size:24px}
-.card{background:white;padding:15px;border-radius:15px;margin-top:12px;box-shadow:0 2px 8px #ddd}
-input{width:100%;padding:12px;border:2px solid #8b5cf6;border-radius:10px;font-size:16px}
-.btn-yellow{background:#facc15;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer}
-.btn-light{background:#ede9fe;width:100%;padding:10px;border:none;border-radius:10px;color:#6d28d9;font-weight:bold;margin-top:6px;cursor:pointer}
-.chip{display:inline-block;background:#ede9fe;padding:8px 12px;border-radius:20px;margin:4px;cursor:pointer;font-weight:bold}
-.chip.active{background:#6d28d9;color:white}
-.topic-btn{display:block;width:100%;padding:12px;margin:6px 0;background:#ede9fe;border:none;border-radius:12px;font-size:15px;font-weight:bold;color:#5b21b6;cursor:pointer}
-.topic-btn.active{background:#8b5cf6;color:white}
-.practice{border:1px solid #ddd;padding:10px;border-radius:12px;margin-top:8px}
-.practice input{width:60%;display:inline-block}
-.check{background:#ede9fe;border:none;padding:10px 15px;border-radius:10px;font-weight:bold;cursor:pointer}
-.ok{color:green;font-weight:bold}
-.quiz-btn{background:#ede9fe;border:none;padding:8px 12px;border-radius:20px;margin:3px;cursor:pointer}
-.quiz-btn.active{background:#6d28d9;color:white}
-.submit{background:#facc15;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;cursor:pointer}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Dost - AI Maths Tutor</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header">
-<div style="font-size:30px">🧮 🌈 ✨</div>
-<h1>Math Dost - AI Maths Tutor</h1>
-<p>Math ko banao easy aur fun!</p>
-</div>
 
-<div class="card">
-<h3 style="color:#6d28d9">Apna Math sawal likho</h3>
-<input id="q" placeholder="Sirf numbers aur signs: 20 * 5">
-<button class="btn-yellow" onclick="solve()">Solve ✨</button>
-<button class="btn-light" onclick="clearAll()">Clear</button>
-<div style="margin-top:10px">
-<span class="chip" onclick="quick('25 + 14')">25 + 14</span>
-<span class="chip" onclick="quick('50 - 18')">50 - 18</span>
-<span class="chip" onclick="quick('20 x 5')">20 × 5</span>
-<span class="chip" onclick="quick('24 ÷ 4')">24 ÷ 4</span>
-<span class="chip" onclick="quick('12 + 9')">12 + 9</span>
-</div>
-<div id="result"></div>
-</div>
+<main class="app">
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand">
+                <div class="badges" aria-hidden="true">🧮 🌈 ✨</div>
+                <h1>Math Dost - AI Maths Tutor</h1>
+                <p id="headerTagline">Math ko banao easy aur fun! • رياضي سکو • ریاضی سکھو</p>
+            </div>
+        </div>
 
-<div class="card">
-<h3>📚 Learn & Practice Maths Topics</h3>
-<button class="topic-btn" onclick="showTopic('add',this)">+ Addition</button>
-<button class="topic-btn" onclick="showTopic('sub',this)">- Subtraction</button>
-<button class="topic-btn" onclick="showTopic('mul',this)">× Multiplication</button>
-<button class="topic-btn" onclick="showTopic('div',this)">÷ Division</button>
-<button class="topic-btn" onclick="showTopic('table',this)">🔢 Tables</button>
-<button class="topic-btn" onclick="showTopic('frac',this)">🍕 Fractions</button>
-<div id="lesson"></div>
-<div id="practiceBox"></div>
-</div>
+        <div class="control-bar">
+            <nav class="lang-bar" id="langBar" aria-label="Select explanation language">
+                <button type="button" class="lang-pill active" data-lang="roman_ur">Roman Urdu</button>
+                <button type="button" class="lang-pill" data-lang="sd" dir="rtl">سنڌي</button>
+                <button type="button" class="lang-pill" data-lang="pa" dir="rtl">پنجابی</button>
+                <button type="button" class="lang-pill" data-lang="en">English</button>
+            </nav>
 
-<div class="card">
-<h3>🎯 Maths Quiz (Max Score: 100)</h3>
-<button class="quiz-btn active" onclick="startQuiz('all',this)">⭐ All (20)</button>
-<button class="quiz-btn" onclick="startQuiz('add',this)">+ Addition (10)</button>
-<button class="quiz-btn" onclick="startQuiz('sub',this)">- Subtraction (10)</button>
-<button class="quiz-btn" onclick="startQuiz('mul',this)">× Multiplication (10)</button>
-<button class="quiz-btn" onclick="startQuiz('div',this)">÷ Division (10)</button>
-<div id="quizBox" style="margin-top:10px"></div>
-</div>
-<p style="text-align:center">Made with ❤️ for young learners | Math Dost</p>
+            <button
+                type="button"
+                class="ai-status-pill"
+                id="aiStatusBtn"
+                aria-expanded="false"
+                aria-controls="aiSettingsPanel"
+            >
+                <span class="status-dot offline" id="aiStatusDot" aria-hidden="true"></span>
+                <span id="aiStatusText">Offline Smart Mode</span>
+            </button>
+        </div>
 
-<script>
-let currentTable=2, quizQs=[], quizIdx=0, quizScore=0, quizTotal=0;
-function quick(v){document.getElementById('q').value=v; solve();}
-function clearAll(){document.getElementById('q').value=''; document.getElementById('result').innerHTML='';}
-function solve(){
- let raw=document.getElementById('q').value.trim().replace(/x/g,'*').replace(/×/g,'*').replace(/÷/g,'/').replace(/:/g,'/');
- if(!raw) return alert('Pehle sawal likho!');
- try{
-  let m=raw.match(/^(-?\d+)\s*([\+\-\*\/])\s*(-?\d+)$/);
-  if(!m) return alert('Sirf aise likho: 20 * 5');
-  let a=+m[1], op=m[2], b=+m[3], ans=0, opName='';
-  if(op==='+'){ans=a+b;opName='Addition';}
-  if(op==='-'){ans=a-b;opName='Subtraction';}
-  if(op==='*'){ans=a*b;opName='Multiplication';}
-  if(op==='/'){if(b===0) return alert('0 se taqseem nahi hota'); ans=a/b;opName='Division';}
-  document.getElementById('result').innerHTML='<div style="background:#fdf2ff;padding:12px;border-radius:12px;margin-top:10px"><b>✅ Final Answer: '+a+' '+(op==='*'?'×':op==='/'?'÷':op)+' '+b+' = '+ans+'</b></div><div class="card"><b>📘 English</b><br>1. First number is '+a+'.<br>2. Operator is ('+op+') '+opName+'.<br>3. We solved '+a+' '+op+' '+b+'.<br>4. Answer is: '+ans+' 🎉</div>';
- }catch(e){alert('Ghalat sawal! Dobara likho');}
-}
-const lessons={
-add:{t:'+ Addition (Jama Karna)',e:'English: Addition means putting two or more numbers together. Example: 2 + 5 = 7',u:'Roman Urdu: Addition ka matlab numbers ko jama karna hai.'},
-sub:{t:'- Subtraction (Kam Karna)',e:'English: Subtraction means taking one number away from another. Example: 9 - 4 = 5',u:'Roman Urdu: Subtraction ka matlab barey number mein se chhota number kam karna hai.'},
-mul:{t:'× Multiplication (Zarb)',e:'English: Multiplication is repeated addition. Example: 3 x 4 = 12',u:'Roman Urdu: Zarb ka matlab ek number ko baar baar jama karna hai.'},
-div:{t:'÷ Division (Taqseem)',e:'English: Division means sharing equally. Example: 12 ÷ 3 = 4',u:'Roman Urdu: Division ka matlab cheezon ko barabar hisson mein baantna hai.'},
-frac:{t:'🍕 Fractions (Hisay)',e:'English: A fraction shows part of a whole. 1/2 means 1 out of 2 equal parts.',u:'Roman Urdu: Fraction kisi cheez ka barabar hissa batata hai, jaise 10 ka aadha (1/2) = 5.'}
-};
-function showTopic(key,btn){
- document.querySelectorAll('.topic-btn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
- let html='';
- if(key==='table'){ html=tableHTML(); }
- else{ let L=lessons[key]; html='<div class="card"><b>'+L.t+'</b><p>'+L.e+'</p><p>'+L.u+'</p></div>'; }
- document.getElementById('lesson').innerHTML=html;
- makePractice(key);
-}
-function tableHTML(){
- let btns=''; for(let i=2;i<=10;i++){btns+='<button class="chip '+(i===currentTable?'active':'')+'" onclick="setTable('+i+')">'+i+'</button>';}
- let rows=''; for(let i=1;i<=10;i++){rows+=currentTable+' × '+i+' = '+currentTable*i+'<br>';}
- return '<div class="card"><b>🔢 Table of '+currentTable+'</b><br><br>'+btns+'<br><br>'+rows+'</div><div style="margin-top:8px"><button class="check" onclick="setTable('+Math.max(2,currentTable-1)+')">⬅ Pichla</button> <button class="check" onclick="setTable('+Math.min(10,currentTable+1)+')">Agla ➡</button></div>';
-}
-function setTable(n){currentTable=n; document.getElementById('lesson').innerHTML=tableHTML();}
-function makePractice(key){
- let qs=[];
- if(key==='add') qs=[[13,10,'+'],[19,5,'+'],[17,13,'+']];
- if(key==='sub') qs=[[23,11,'-'],[24,4,'-'],[30,12,'-']];
- if(key==='mul') qs=[[5,3,'×'],[8,3,'×'],[10,9,'×']];
- if(key==='div') qs=[[20,5,'÷'],[36,9,'÷'],[81,9,'÷']];
- if(key==='frac') qs=[[24,4,'1/4'],[8,2,'1/2'],[12,4,'1/4']];
- if(key==='table'){ qs=[[2,7,'×'],[5,6,'×'],[8,4,'×']]; }
- if(!qs.length) qs=[[2,17,'+'],[6,13,'+'],[3,11,'+']];
- let h='<div class="card"><b>✏️ Practice Window</b> <button class="check" onclick="showTopic(\''+key+'\')">🔄 Naye Sawal</button>';
- qs.forEach((q,i)=>{
-   let txt = q[2]==='1/4' ? q[0]+' ka 1/4 = ?' : q[2]==='1/2' ? q[0]+' ka 1/2 = ?' : q[0]+' '+q[2]+' '+q[1]+' = ?';
-   let ans = q[2]==='+'?q[0]+q[1]:q[2]==='-'?q[0]-q[1]:q[2]==='×'?q[0]*q[1]:q[2]==='÷'?q[0]/q[1]:q[2]==='1/4'?q[0]/4:q[0]/2;
-   h+='<div class="practice"><b>Practice '+(i+1)+': '+txt+'</b><br><input id="p'+i+'" placeholder="Answer"> <button class="check" onclick="checkP('+i+','+ans+',\''+q[0]+'\',\''+q[1]+'\',\''+q[2]+'\')">Check</button><div id="pr'+i+'"></div></div>';
- });
- h+='</div>'; document.getElementById('practiceBox').innerHTML=h;
-}
-function checkP(i,ans,a,b,op){
- let v=document.getElementById('p'+i).value;
- if(v=='' ) return alert('Jawab likho!');
- if(+v===ans) document.getElementById('pr'+i).innerHTML='<span class="ok">✅ Shabash! Sahi jawab. ('+a+' '+op+' '+b+' = '+ans+')</span>';
- else document.getElementById('pr'+i).innerHTML='<span style="color:red">❌ Ghalat hai, phir try karo!</span>';
-}
-function genQuiz(type){
- let arr=[];
- let mk=(op)=>{let a=Math.floor(Math.random()*15)+2, b=Math.floor(Math.random()*9)+2; if(op==='-'){if(a<b)[a,b]=[b,a];} if(op==='÷'){let r=Math.floor(Math.random()*9)+2; b=r; a=r*(Math.floor(Math.random()*6)+2);} return {a,b,op,ans:op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:a/b};}
- let ops = type==='all'?['+','-','×','÷']:type==='add'?['+']:type==='sub'?['-']:type==='mul'?['×']:['÷'];
- let n = type==='all'?20:10;
- for(let i=0;i<n;i++) arr.push(mk(ops[i%ops.length]));
- return arr;
-}
-function startQuiz(type,btn){
- document.querySelectorAll('.quiz-btn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
- quizQs=genQuiz(type); quizIdx=0; quizScore=0; quizTotal=quizQs.length; showQuizQ();
-}
-function showQuizQ(){
- if(quizIdx>=quizQs.length){document.getElementById('quizBox').innerHTML='<div style="background:#fef9c3;padding:15px;border-radius:12px;text-align:center"><b>🎉 Quiz Khatam!</b><br>Tumhara Score: '+quizScore+' / 100<br>'+(quizScore>=80?'Excellent! ⭐⭐⭐':quizScore>=50?'Bohat Acha! 👏':'Koshish jari rakho! 💪')+'</div>'; return;}
- let q=quizQs[quizIdx];
- document.getElementById('quizBox').innerHTML='<div style="background:#ede9fe;padding:12px;border-radius:12px"><b>Question '+(quizIdx+1)+' / '+quizTotal+'</b><br>Score: '+quizScore+' / 100<br><h2>'+q.a+' '+q.op+' '+q.b+' = ?</h2><input id="quizAns" placeholder="Your Answer"><br><button class="submit" onclick="submitQuiz()">Submit</button><div id="quizMsg"></div></div>';
-}
-function submitQuiz(){
- let v=document.getElementById('quizAns').value; if(v==='') return alert('Jawab likho!');
- let q=quizQs[quizIdx];
- if(+v===q.ans){quizScore+= quizTotal===20?5:10; document.getElementById('quizMsg').innerHTML='<span class="ok">✅ Correct!</span>';}
- else{document.getElementById('quizMsg').innerHTML='<span style="color:red">❌ Ghalat! Sahi jawab '+q.ans+' tha.</span>';}
- setTimeout(()=>{quizIdx++; showQuizQ();},900);
-}
-showTopic('add'); startQuiz('all');
-</script>
+        <section class="ai-drawer" id="aiSettingsPanel" hidden aria-label="Free AI model settings">
+            <div class="ai-drawer-inner">
+                <h2 id="aiSettingsTitle">⚙️ Free AI Model Settings</h2>
+                <p class="ai-drawer-note" id="aiSettingsNote">
+                    Pure math is always verified locally for 100% accuracy. Free AI adds natural tutoring in your chosen language.
+                </p>
+
+                <div class="ai-field-grid">
+                    <div class="ai-field">
+                        <label for="aiModeSelect" id="aiModeLabel">AI Mode</label>
+                        <select id="aiModeSelect">
+                            <option value="offline">Offline Smart Mode (Default)</option>
+                            <option value="proxy">Free AI Proxy (/api/ai-tutor)</option>
+                            <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+                        </select>
+                    </div>
+
+                    <div class="ai-field custom-only" id="customEndpointWrap" hidden>
+                        <label for="aiEndpointInput" id="aiEndpointLabel">Endpoint URL</label>
+                        <input
+                            type="url"
+                            id="aiEndpointInput"
+                            placeholder="https://api.groq.com/openai/v1/chat/completions"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                    </div>
+
+                    <div class="ai-field custom-only" id="customModelWrap" hidden>
+                        <label for="aiModelInput" id="aiModelLabel">Model ID</label>
+                        <input
+                            type="text"
+                            id="aiModelInput"
+                            placeholder="llama-3.3-70b-versatile"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                    </div>
+
+                    <div class="ai-field custom-only" id="customKeyWrap" hidden>
+                        <label for="aiKeyInput" id="aiKeyLabel">API Key (session only)</label>
+                        <input
+                            type="password"
+                            id="aiKeyInput"
+                            placeholder="Stored only until this tab closes"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                    </div>
+                </div>
+
+                <div class="ai-drawer-actions">
+                    <button type="button" class="btn-solve btn-sm" id="aiSaveBtn">Save Settings</button>
+                    <button type="button" class="btn-secondary btn-sm" id="aiResetBtn">Reset to Offline</button>
+                    <button type="button" class="btn-ghost btn-sm" id="aiCloseBtn">Close</button>
+                </div>
+
+                <p class="ai-drawer-hint" id="aiSecurityHint">
+                    Keys entered here stay strictly in browser sessionStorage. For public hosting, use Free AI Proxy with host environment variables.
+                </p>
+                <p class="ai-save-msg" id="aiSaveMsg" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </header>
+
+    <nav class="tabs" id="tabBar" aria-label="Workspace sections">
+        <button type="button" class="tab-btn active" data-tab="solver" id="tabSolverBtn">🧮 Solver</button>
+        <button type="button" class="tab-btn" data-tab="chat" id="tabChatBtn">💬 AI Tutor</button>
+        <button type="button" class="tab-btn" data-tab="learn" id="tabLearnBtn">📚 Learn &amp; Practice</button>
+        <button type="button" class="tab-btn" data-tab="quiz" id="tabQuizBtn">🎯 Quiz (100)</button>
+    </nav>
+
+    <div class="content">
+        <!-- TAB 1: SOLVER -->
+        <section class="section tab-panel active" id="panel-solver" role="tabpanel" aria-labelledby="tabSolverBtn">
+            <div class="section-head">
+                <h2 id="solverHeading">Apna Math sawal likho</h2>
+                <span class="mini-badge" id="solverVerifiedBadge">Verified BODMAS + AI Ready</span>
+            </div>
+
+            <div class="solver-row">
+                <input
+                    type="text"
+                    id="mathInput"
+                    inputmode="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Enter numbers and math operators only"
+                    placeholder="Sirf numbers aur signs: 20 * 5"
+                >
+                <button type="button" class="btn-solve" id="solveBtn">Solve ✨</button>
+                <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+            </div>
+
+            <div class="operator-pad" id="operatorPad" aria-label="Math operator buttons">
+                <span class="op-label" id="opPadLabel">Quick Signs:</span>
+                <button type="button" class="op-btn" data-insert="+">+</button>
+                <button type="button" class="op-btn" data-insert="−">−</button>
+                <button type="button" class="op-btn" data-insert="×">×</button>
+                <button type="button" class="op-btn" data-insert="÷">÷</button>
+                <button type="button" class="op-btn" data-insert="(">(</button>
+                <button type="button" class="op-btn" data-insert=")">)</button>
+            </div>
+
+            <div class="chips" id="presetChips">
+                <button type="button" class="chip" data-expr="25 + 14">25 + 14</button>
+                <button type="button" class="chip" data-expr="50 - 18">50 - 18</button>
+                <button type="button" class="chip" data-expr="20 × 5">20 × 5</button>
+                <button type="button" class="chip" data-expr="24 ÷ 4">24 ÷ 4</button>
+                <button type="button" class="chip" data-expr="(4 + 6) × 2">(4 + 6) × 2</button>
+            </div>
+
+            <div class="alert" id="mathAlert" role="alert" aria-live="assertive"></div>
+
+            <div class="answer-banner" id="answerBanner" hidden>
+                <span class="answer-text" id="answerText"></span>
+                <span class="source-pill" id="answerSourcePill">Verified Math</span>
+            </div>
+
+            <div class="steps-toolbar" id="stepsToolbar" hidden>
+                <button type="button" class="btn-secondary btn-sm" id="compareLangsBtn">
+                    Compare All (4 Languages)
+                </button>
+                <span class="ai-explain-status" id="aiExplainStatus" aria-live="polite"></span>
+            </div>
+
+            <div class="steps-grid single-mode" id="stepsGrid" hidden>
+                <article class="step-card" id="cardRoman" data-card-lang="roman_ur">
+                    <h3>🗣️ Roman Urdu</h3>
+                    <p id="stepRoman"></p>
+                </article>
+                <article class="step-card rtl-block" id="cardSindhi" data-card-lang="sd" dir="rtl">
+                    <h3>🌷 سنڌي (Sindhi)</h3>
+                    <p id="stepSindhi"></p>
+                </article>
+                <article class="step-card rtl-block" id="cardPunjabi" data-card-lang="pa" dir="rtl">
+                    <h3>🌾 پنجابی (Punjabi)</h3>
+                    <p id="stepPunjabi"></p>
+                </article>
+                <article class="step-card" id="cardEnglish" data-card-lang="en">
+                    <h3>📘 English</h3>
+                    <p id="stepEnglish"></p>
+                </article>
+            </div>
+
+            <div class="ai-note-card" id="aiStepCard" hidden>
+                <div class="ai-note-head">
+                    <span id="aiStepTitle">🤖 Free AI Explanation</span>
+                    <span class="source-pill ai" id="aiStepBadge">Free AI Model</span>
+                </div>
+                <p id="aiStepText"></p>
+            </div>
+        </section>
+
+        <!-- TAB 2: AI TUTOR CHAT -->
+        <section class="section tab-panel" id="panel-chat" role="tabpanel" aria-labelledby="tabChatBtn" hidden>
+            <div class="section-head">
+                <h2 id="chatHeading">💬 Math Dost AI Tutor</h2>
+                <button type="button" class="btn-secondary btn-sm" id="clearChatBtn">Clear Chat</button>
+            </div>
+
+            <p class="chat-subtitle" id="chatSubtitle">
+                Apna math sawal, word problem, ya table trick poochhein!
+            </p>
+
+            <div class="chips" id="chatStarterChips"></div>
+
+            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="AI Tutor conversation"></div>
+
+            <div class="chat-composer">
+                <input
+                    type="text"
+                    id="chatInput"
+                    autocomplete="off"
+                    placeholder="Sawal likhein: 25 + 14 samjhao ya Fraction kya hai?"
+                    aria-label="Ask Math Dost AI Tutor"
+                >
+                <button type="button" class="btn-solve" id="chatSendBtn">Send ➤</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: LEARN & PRACTICE -->
+        <section class="section tab-panel" id="panel-learn" role="tabpanel" aria-labelledby="tabLearnBtn" hidden>
+            <div class="section-head">
+                <h2 id="learnHeading">📚 Learn &amp; Practice Maths Topics</h2>
+            </div>
+
+            <div class="topics-grid" id="topicButtons">
+                <button type="button" class="btn-secondary active" data-topic="addition">➕ Addition</button>
+                <button type="button" class="btn-secondary" data-topic="subtraction">➖ Subtraction</button>
+                <button type="button" class="btn-secondary" data-topic="multiplication">✖ Multiplication</button>
+                <button type="button" class="btn-secondary" data-topic="division">➗ Division</button>
+                <button type="button" class="btn-secondary" data-topic="tables">🔢 Tables</button>
+                <button type="button" class="btn-secondary" data-topic="fractions">🍕 Fractions</button>
+            </div>
+
+            <div class="learn-split" id="learnSplit">
+                <div class="panel">
+                    <h3 id="lessonTitle" class="lesson-title">➕ Addition</h3>
+
+                    <div id="tableControls" hidden>
+                        <div class="table-nav">
+                            <button type="button" class="table-nav-btn" id="prevTableBtn">⬅️ Pichla</button>
+                            <span class="table-badge" id="tableBadge">Table of 2</span>
+                            <button type="button" class="table-nav-btn" id="nextTableBtn">Agla ➡️</button>
+                        </div>
+                        <div class="table-jump" id="tableJump"></div>
+                    </div>
+
+                    <div class="lesson-text" id="lessonText"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3 id="practiceHeading">✍️ Practice Window</h3>
+                        <button type="button" class="btn-refresh" id="newPracticeBtn">🔄 Naye Sawal</button>
+                    </div>
+                    <div id="practiceList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: QUIZ (100 SCORE) -->
+        <section class="section tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tabQuizBtn" hidden>
+            <div class="section-head">
+                <h2 id="quizHeading">🎯 Maths Quiz (Max Score: 100)</h2>
+            </div>
+
+            <div class="quiz-buttons" id="quizButtons">
+                <button type="button" class="quiz-cat-btn active" data-cat="all">🌟 All (20)</button>
+                <button type="button" class="quiz-cat-btn" data-cat="addition">➕ Addition (10)</button>
+                <button type="button" class="quiz-cat-btn" data-cat="subtraction">➖ Subtraction (10)</button>
+                <button type="button" class="quiz-cat-btn" data-cat="multiplication">✖ Multiplication (10)</button>
+                <button type="button" class="quiz-cat-btn" data-cat="division">➗ Division (10)</button>
+            </div>
+
+            <div id="quizArea"></div>
+        </section>
+    </div>
+
+    <footer id="footerText">For young learners across Pakistan | Math Dost</footer>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
